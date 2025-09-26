@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="min-height:80vh; display:flex; justify-content:center; align-items:center; background: linear-gradient(120deg, #89f7fe, #66a6ff);">
+  <div style="background:#fff; padding:40px 30px; border-radius:15px; width:350px; box-shadow:0 15px 25px rgba(0,0,0,0.2);">
+    <h2 style="text-align:center; color:#333; margin-bottom:25px;">Login</h2>
+    <form method="post" style="display:flex; flex-direction:column; gap:20px;">
+      {% csrf_token %}
+      {% for field in form %}
+      <div style="position:relative;">
+        {{ field }}
+        <label style="position:absolute; top:-10px; left:12px; background:#fff; padding:0 5px; font-size:14px; color:#666;">
+          {{ field.label }}
+        </label>
+        {% if field.errors %}
+          <span style="color:red; font-size:13px;">{{ field.errors }}</span>
+        {% endif %}
+      </div>
+      {% endfor %}
+      <button type="submit" style="padding:12px; border:none; border-radius:8px; background:#66a6ff; color:#fff; font-size:16px; cursor:pointer; transition:0.3s;">
+        Login
+      </button>
+    </form>
+    <p style="text-align:center; margin-top:15px; font-size:14px;">
+      Don't have an account? <a href="{% url 'register' %}" style="color:#66a6ff; text-decoration:none;">Register</a>
+    </p>
+  </div>
+</div>
+
+<style>
+input {
+  width:100%;
+  padding:12px;
+  border:1px solid #ccc;
+  border-radius:8px;
+  font-size:16px;
+  outline:none;
+  transition:0.3s;
+}
+
+input:focus {
+  border-color:#66a6ff;
+  box-shadow:0 0 8px rgba(102,166,255,0.3);
+}
+
+button:hover {
+  background:#558de8;
+}
+</style>
+{% endblock %}

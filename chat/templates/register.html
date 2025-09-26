@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="max-width:400px; margin:50px auto; background-color:#fff; padding:30px; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+  <h2 style="text-align:center; color:#007bff; margin-bottom:20px;">Register</h2>
+  <form method="post" style="display:flex; flex-direction:column; gap:15px;">
+    {% csrf_token %}
+    {% for field in form %}
+      <div style="display:flex; flex-direction:column;">
+        {{ field.label_tag }}
+        {{ field }}
+        {% if field.errors %}
+          <span style="color:red; font-size:14px;">{{ field.errors }}</span>
+        {% endif %}
+      </div>
+    {% endfor %}
+    <button type="submit" 
+            style="padding:10px 20px; border:none; background-color:#007bff; color:#fff; border-radius:5px; cursor:pointer; font-size:16px; font-weight:500;">
+      Register
+    </button>
+  </form>
+  <p style="text-align:center; margin-top:15px;">Already have an account? 
+    <a href="{% url 'login' %}" style="color:#007bff; text-decoration:none;">Login here</a>
+  </p>
+</div>
+
+<style>
+input, select, textarea {
+  padding:10px;
+  border-radius:5px;
+  border:1px solid #ccc;
+  font-size:16px;
+  outline:none;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color:#007bff;
+  box-shadow:0 0 5px rgba(0,123,255,0.3);
+}
+</style>
+{% endblock %}
